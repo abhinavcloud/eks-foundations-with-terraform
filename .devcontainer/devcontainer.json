@@ -27,7 +27,7 @@
   // region is set for the container: change this value to work in a different
   // region.
   "containerEnv": {
-    "AWS_REGION": "eu-central-1"
+    "AWS_REGION": "ap-south-1"
   },
 
   // Persist AWS credentials and kubeconfig across container rebuilds using named
