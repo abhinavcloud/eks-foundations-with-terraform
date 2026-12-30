@@ -37,3 +37,13 @@ output "update_kubeconfig_command" {
   description = "Run this to point kubectl at the new cluster."
   value       = "aws eks update-kubeconfig --name ${module.cluster.cluster_name}"
 }
+
+output "aws_iam_team_role_arn" {
+  description = "AWS IAM Team role arns by team"
+  value       = module.iam.team_iam_role_arns
+}
+
+output "aws_eks_access_entries_by_team" {
+  description = "AWS Acess Entries to Cluster by Team"
+  value       = module.eks-access.aws_eks_access_entry
+}

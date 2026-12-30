@@ -5,6 +5,8 @@ terraform {
   # use_lockfile enables native S3 state locking, with no DynamoDB table
   # required (Terraform 1.10+).
   backend "s3" {
+    bucket       = "eks-access-management"
+    key          = "terraform.tfstate"
     encrypt      = true
     use_lockfile = true
   }

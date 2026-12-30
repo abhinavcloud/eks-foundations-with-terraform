@@ -15,3 +15,20 @@ module "cluster" {
 
   tags = local.tags
 }
+
+
+module "iam" {
+  source       = "./modules/iam"
+  cluster_name = var.cluster_name
+  cluster_arn  = module.cluster.cluster_arn
+  team_role    = local.team_role
+  tags         = local.tags
+}
+
+module "eks-access" {
+  source         = "./modules/eks-access"
+  cluster_name   = var.cluster_name
+  cluster_arn    = module.cluster.cluster_arn
+  team_role_arns = module.iam.team_iam_role_arns
+  tags           = local.tags
+}
